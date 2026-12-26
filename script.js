@@ -1,3 +1,18 @@
+const API_BASE = window.LINKSNIP_API_BASE || "";
+
+async function shortenUrl(longUrl) {
+  if (!API_BASE) {
+    return { code: "3b2uee", shortUrl: "https://example.com/3b2uee", mode: "demo" };
+  }
+  const res = await fetch(`${API_BASE}/shorten`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ url: longUrl }),
+  });
+  if (!res.ok) throw new Error(`API error: ${res.status}`);
+  const data = await res.json();
+  return { code: data.code, shortUrl: `${API_BASE}/${data.code}`, mode: "api" };
+}
 const form = document.getElementById("shortenForm");
 
 const longUrl = document.getElementById("longUrl");
