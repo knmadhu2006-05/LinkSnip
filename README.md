@@ -1,0 +1,29 @@
+# LinkSnip - Serverless URL Shortener
+
+## Week 1: Safe Cloud Setup & Landing Page
+
+LinkSnip is a URL shortener landing page built for Week 1 of the SkillMe AWS Internship.
+
+## Live Demo
+https://knmadhu2006-05.github.io/LinkSnip/
+
+## Screenshot
+![LinkSnip Demo](Screenshot%20(135).png)
+
+## Tech Stack
+- HTML, CSS, JavaScript
+- GitHub Pages (frontend hosting)
+- Planned AWS stack: Amazon S3, API Gateway, AWS Lambda, DynamoDB
+
+## Week 1 Scope & Hosting Note
+- The frontend accepts a long URL, generates a placeholder short link without reloading the page, and supports one-click copy.
+- **AWS Status:** Account activation paused at the payment verification step ($1 temporary hold / UPI AutoPay or card required). The live demo is hosted on **GitHub Pages** for Week 1 while AWS S3, IAM, and Budgets setup is pending.
+
+## Planned Serverless Architecture
+User → S3 Landing Page → API Gateway → AWS Lambda → DynamoDB
+
+1. User enters a long URL on the landing page.
+2. Frontend calls API Gateway.
+3. Lambda generates a unique short code.
+4. DynamoDB stores the mapping between the short code and original URL.
+5. Frontend returns the shortened link.
