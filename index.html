@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkSnip - URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h2>🔗 LinkSnip</h2>
+        <span>Simple. Fast. Smart.</span>
+    </header>
+
+    <main class="container">
+
+        <h1>Shorten Your Links</h1>
+
+        <p>
+            Turn your long URLs into short,
+            easy-to-share links.
+        </p>
+
+        <form id="shortenForm">
+
+            <input
+                type="url"
+                id="longUrl"
+                placeholder="Paste your long URL here..."
+                required
+            >
+
+            <button type="submit">
+                Shorten
+            </button>
+
+        </form>
+
+        <div id="resultBox" class="hidden">
+
+            <p>Your demo short link:</p>
+
+            <div class="result">
+
+                <input
+                    type="text"
+                    id="shortUrl"
+                    readonly
+                >
+
+                <button id="copyBtn" type="button">
+                    Copy
+                </button>
+
+            </div>
+
+            <small>
+                Demo only — backend coming soon.
+            </small>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Built for SkillMe AWS Internship
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
