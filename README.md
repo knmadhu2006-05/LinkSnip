@@ -27,3 +27,10 @@ User → S3 Landing Page → API Gateway → AWS Lambda → DynamoDB
 3. Lambda generates a unique short code.
 4. DynamoDB stores the mapping between the short code and original URL.
 5. Frontend returns the shortened link.
+## Internship
+
+This project was built during the remote [AWS internship](https://www.skill-me-intern.in/internships/cloud-aws?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe AWS internship](https://img.shields.io/static/v1?label=SkillMe&message=AWS%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=1337)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=1337
