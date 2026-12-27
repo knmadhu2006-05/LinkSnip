@@ -49,3 +49,8 @@ This project was built during the remote [AWS internship](https://www.skill-me-i
 [![SkillMe AWS internship](https://img.shields.io/static/v1?label=SkillMe&message=AWS%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=1337)
 
 Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=1337
+
+## Week 3 — DynamoDB Storage & Bad Input Handling
+- **Table design:** `links` table with partition key `code` (string, on-demand), simulated locally via `links.json`.
+- **Least-privilege IAM:** `iam/shorten-policy.json` (`dynamodb:PutItem`) and `iam/redirect-policy.json` (`dynamodb:GetItem`).
+- **Validation & error handling:** Rejects non-`http(s)` or invalid URLs with `400`, uses conditional writes (`attribute_not_exists(code)`), returns `404` on unknown codes, and returns friendly `500` responses on unexpected errors.
