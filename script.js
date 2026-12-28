@@ -1,73 +1,82 @@
 const API_BASE = window.LINKSNIP_API_BASE || "";
 
-async function shortenUrl(longUrl) {
-  if (!API_BASE) {
-    return { code: "3b2uee", shortUrl: "https://example.com/3b2uee", mode: "demo" };
-  }
-  const res = await fetch(`${API_BASE}/shorten`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url: longUrl }),
-  });
-  if (!res.ok) throw new Error(`API error: ${res.status}`);
-  const data = await res.json();
-  return { code: data.code, shortUrl: `${API_BASE}/${data.code}`, mode: "api" };
-}
 const form = document.getElementById("shortenForm");
-
-const longUrl = document.getElementById("longUrl");
-
+const urlInput = document.getElementById("urlInput");
+const aliasInput = document.getElementById("aliasInput");
 const resultBox = document.getElementById("resultBox");
+const shortLink = document.getElementById("shortLink");
+const viewStatsLink = document.getElementById("viewStatsLink");
+const errorBox = document.getElementById("errorBox");
 
-const shortUrl = document.getElementById("shortUrl");
+const statsCodeInput = document.getElementById("statsCodeInput");
+const checkStatsBtn = document.getElementById("checkStatsBtn");
+const statsResult = document.getElementById("statsResult");
 
-const copyBtn = document.getElementById("copyBtn");
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  errorBox.textContent = "";
+  resultBox.hidden = true;
 
+  const payload = { url: urlInput.value.trim() };
+  const alias = aliasInput.value.trim();
+  if (alias) {
+    payload.alias = alias;
+  }
 
-form.addEventListener("submit", function(event) {
+  try {
+    const res = await fetch(`${API_BASE}/shorten`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
 
-    event.preventDefault();
-
-    const url = longUrl.value.trim();
-
-    if (url === "") {
-        alert("Please enter a URL");
-        return;
+    const data = await res.json();
+    if (!res.ok) {
+      errorBox.textContent = data.error || `Request failed (${res.status})`;
+      return;
     }
 
-    const code = Math.random()
-        .toString(36)
-        .substring(2, 8);
+    const origin = API_BASE || window.location.origin;
+    const fullShortUrl = `${origin}/${data.code}`;
+    shortLink.href = fullShortUrl;
+    shortLink.textContent = fullShortUrl;
 
-    shortUrl.value =
-        "https://example.com/" + code;
-
-    resultBox.classList.remove("hidden");
-
+    const statsUrl = `${origin}${data.statsPath || `/stats/${data.code}`}`;
+    viewStatsLink.href = statsUrl;
+    resultBox.hidden = false;
+    statsCodeInput.value = data.code;
+  } catch {
+    errorBox.textContent = "Network error while shortening URL.";
+  }
 });
 
+checkStatsBtn.addEventListener("click", async () => {
+  const code = statsCodeInput.value.trim();
+  statsResult.hidden = true;
+  errorBox.textContent = "";
 
-copyBtn.addEventListener("click", async function() {
+  if (!code) {
+    errorBox.textContent = "Please enter a short code to check stats.";
+    return;
+  }
 
-    try {
+  try {
+    const res = await fetch(`${API_BASE}/stats/${encodeURIComponent(code)}`);
+    const data = await res.json();
 
-        await navigator.clipboard.writeText(
-            shortUrl.value
-        );
-
-        copyBtn.textContent = "Copied!";
-
-    } catch (error) {
-
-        shortUrl.select();
-
-        document.execCommand("copy");
-
-        copyBtn.textContent = "Copied!";
+    if (!res.ok) {
+      errorBox.textContent = data.error || `Stats lookup failed (${res.status})`;
+      return;
     }
 
-    setTimeout(function() {
-        copyBtn.textContent = "Copy";
-    }, 2000);
-
+    statsResult.innerHTML = `
+      <p><strong>Code:</strong> ${data.code}</p>
+      <p><strong>Long URL:</strong> ${data.longUrl}</p>
+      <p><strong>Created:</strong> ${data.createdAt || "N/A"}</p>
+      <p><strong>Clicks:</strong> ${data.clicks}</p>
+    `;
+    statsResult.hidden = false;
+  } catch {
+    errorBox.textContent = "Network error while fetching stats.";
+  }
 });
